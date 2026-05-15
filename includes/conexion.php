@@ -4,11 +4,14 @@ $usuario = "ivancetee";
 $password = "Ivancete@1803";
 $bd = "ivancetee_shopify";
 
-$conexion = mysqli_connect($host, $usuario, $password, $bd);
-
-if (!$conexion) {
-    die("Error de conexión: " . mysqli_connect_error());
+if (!function_exists('mysqli_connect')) {
+    $conexion = false;
+} else {
+    $conexion = mysqli_connect($host, $usuario, $password, $bd);
+    if (!$conexion) {
+        $conexion = false;
+    } else {
+        mysqli_set_charset($conexion, "utf8");
+    }
 }
-
-mysqli_set_charset($conexion, "utf8");
 ?>
